@@ -24,6 +24,10 @@ spelling-error = Čállinmeattáhus dán oktavuođas
 double-space-before = Sátnegaskameattáhus
     .desc = Don leat čállán ilá olu sátnegaskkaid ovdal  "$1" .
     .example-1 = Son  livččii gal viššal.
+    
+lex-Lávnnjitvuopmi-Lávnjitvuopmi = Sátni ii heive #!!
+    .desc = Don leat čállán  "$1" . Dasa heive  "€1"  buorebut.
+    .example-1 = 
 
 lex-badjel-bokte = Sátni ii heive
     .desc = Don leat čállán postposišuvnna  "$1" . Dasa heive  "€1"  buorebut.
