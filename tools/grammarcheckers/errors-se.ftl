@@ -586,6 +586,10 @@ real-hallan = Boasttusojaheapmi
     .example-2 = Dat ferte oainnahallot ovdal go sáhttit báhčit dan, lohká son.
     .example-3 = Lojes gumpe Lea máŋga vahkku áigi dan rájes go gumppe álggos beakkehii Kárášjoga guovllus, ja Gaup atnáge imašin go gumpe lea dan rájes sihke vuddjon biilii, ja maiddái oainnahallon viesuid lahka.
     .example-4 = Dušše 40 mehtera Kjell Østmo viesus eret, lea gumpe oainnahallon ja vuhtton maŋŋebárgga. Kjell Østmo giettis, Rávdojoganjárggas, Kárášjogas, lea gumpe sihke vuhtton ja oainnahallon maŋŋebárgga eahkeda.
+    
+real-first-uo  = Vokálameattáhus #!!
+    .desc = Orru leamen čállinmeattáhus nuppi stávvala vokálas. Don lea čállán "o" ja de šaddá iežá sátni. Oaivvildat go "€1" ?
+    .example-1 = 
 
 real-i-ii = Vokálameattáhus
     .desc = Orru leamen čállinmeattáhus nuppi stávvala vokálas. Don lea čállán "i" ja de šaddá iežá sátni. Oaivvildat go "€1" ?
@@ -753,8 +757,8 @@ real-second-uo = Vokálameattáhus
 real-several-aá = Akseanta-a meattáhusat
     .desc = Orrot leamen akseanta-a meattáhusat sánis "$1". Oaivvildatgo "€1"?  
     .example-1 = Jua, de gálga leat.  #real-galgá
-    .example-2 = Go boahttevuođas gálga iskat man ollu ávki gielladoarjagiin lea, de savášii Guovdageainnu suohkan ahte čađahivčče kvalitatiiva mihtidemiid maid, eai ge dušše kvantitatiiva.#real-galgá 
-
+    .example-2 = Go boahttevuođas gálga iskat man ollu ávki gielladoarjagiin lea, de savášii Guovdageainnu suohkan ahte čađahivčče kvalitatiiva mihtidemiid maid, eai ge dušše kvantitatiiva. #real-galgá 
+    
 real-suidne-sutnje = Čállinmeattáhus dán oktavuođas
     .desc = Don leat čállán vearbba  "$1" . Jus oaivvildat persovnnalaš pronomena, de galgá leat "sutnje".
     .example-1 = Dás gal lea oalle stuorra mearkkašupmi, suidne lea čuohcan garrasit, go dát diggeášši leamas vuordimis, dál su noađđi lea gehppon olu, muitala Bakke.
@@ -855,7 +859,7 @@ syn-ge_not_ja = Cealkkameattáhus
 
 ## !!
 syn-go-not-ahte = Boasttukonjunkšuvdna
-    .desc = Don leat čállán konjunkšuvnna "$1".
+    .desc = Don leat čállán konjunkšuvnna "$1". Das galgá leat  "€1" .
     .example-1 = Buorre ahte boađát.
     .example-2 = Dasa lei sivvan dat, ahte son čorbmagođii mu reaŋgabártnáža.
 
