@@ -353,13 +353,18 @@ msyn-valency-nom-acc = Boasttukásus
     .desc = Don leat čállán sáni "$1" nominatiivvas. Dat galgá leat akkusatiivvas. 
     .example-1 = Mun čálán reive.
 
+msyn-valency-acc-loc = Boasttukásus
+    .desc = Don leat čállán sáni "$1" akkusatiivvas. Dat galgá leat lokatiivvas. 
+    .example-1 = Ráđđeolmmái jearai jos poasta ii lean beroštan ođđa dieđuid mat ledjet boahtán áššis, ja namuhii rasfare, ja ahte poastakantuvrii lea sullii 40 kilomehtera, nu ahte šaddá gal menddo guhki fitnat poasta áššiid dahkamin.
+
+
 msyn-wrong-case-in-coordination = Boasttukásus
     .desc = Don leat čállán "$1" boasttukásusis bálddalas substantiivvaid ektui.
     .example-1 = Sis lea čielga sosiálpolitihkalaš sidoallu lávlagiinniset, go lávlot ee. eiseválddiid vuolušteapmi, álgoálbmogiid bággofárrema, siskkáldas veahkaválddi, álbmotgoddima, olmmošvuoigatvuođaid ja álbmogaset árbevieruid seailluheami birra. 
     .example-2 = Son lávlu narkotihka- ja alkoholageavaheami, oktovuohta, šlundivuođa ja iešsoardima birra
     .example-3 = 2003 rájes lea son leamašan miellahttu Vajas-joavkkus, ja lea joavkku juoigi ja vokalistta.
 
-no-space-after-punct-mark = Sátnegaskameattáhus
+no-space-after-punct = Sátnegaskameattáhus
     .desc = Cealkaga loahpas, maŋŋel "$1" galgá leat sátnegaska.
 
 punct-rihkku = Rihkkomeattáhus
