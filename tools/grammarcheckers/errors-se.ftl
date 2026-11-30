@@ -384,21 +384,15 @@ real-DerNomActSgGen-ActioEss = Boasttuhápmi
 
 real-dihti-dihtii = Vokálameattáhus
     .desc = Orru leamen čállinmeattáhus sáni "$1" loahpas. Jus oaivvildat postposišuvnna, de galgá leat "-ii". 
-    .example-1 = Olles Kárasjohka  veadjá boahtit borrat gumposiid servodatviesus dál guokte beaivvi, muhto nissonolbmo guovttos eaba gal dara dan dihti  ja leaikkastallaba das gaskaneaskka.
+    .example-1 = Olles Kárasjohka veadjá boahtit borrat gumposiid servodatviesus dál guokte beaivvi, muhto nissonolbmo guovttos eaba gal dara dan dihti ja leaikkastallaba das gaskaneaskka.
     .example-2 = Doaimmat dahje fitnodagat mat ožžot doaibmadoarjaga Sámedikki bušeahta eará poasttain ovdamearkka dihti duodjegávppiide ja sámi deaivvadansajiide, eai oaččo doarjaga dán poasttas. 
     .example-3 = Loga eanet doaimmaid birra hehtten dihti skuvlaheaitima joatkkaskuvllas Máhttodepartemeantta ruovttusiidduin. 
     .example-4 = Dán doaimma, maid sáhtán bealistan dáhkidit, áiggun dárkilit čuovvut sierra čoahkkimiid bokte sihkkarastin dihti ovdáneami. 
     .example-5 = NSR oaivvilda ahte sámi deaivvadanbáikkit leat hui dehálaččat, ja háliida dan dihti ahte Sámediggi veahkeha proseassas álggahit sámi viesu Bergenii. 
     .example-6 = Dá lea dat unnimus maid sáhttit dahkat sihkkarastin dihti ahte guollebiebmanealáhus livčii ceavzil, ja maiddái sihkkarastin dihti ahte vuonat ja riddoguovllut eai billohuvva guhkit áigge badjel.
 
-## !!
-real-dohkko-dohko = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas.
-    .example-1 = Dohkko sáhttále buot heargegilvaleaddjit oassálastit.
-    .example-2 = Mánát sáhttet dohkko gahččat ja duššat.
-
 real-dđ = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus sánis "$1". Oaivvildatgo "€1"
+    .desc = Orru leamen čállinmeattáhus sánis "$1". Oaivvildatgo "€1"?
     .example-1 = Váhnemiid mielan ii lean iežá ráddi. #real-ráddi-ráđđi
     .example-2 = Lea Ráddi guhte nammada Doarjjastivrra áirasiid ja dat dáhpáhuvvá maŋŋá. #real-ráddi-ráđđi
     .example-3 = s e.e. nugo čállingotteossodaga ásaheami forumii mii čadnošii ON:a ekonomálaš ja sosiála ráddái New York:ii. #real-ráddi-ráđđi
@@ -411,20 +405,15 @@ real-eahket-eahkes = Čállinmeattáhus dán oktavuođas
     .desc = Don leat čállán substantiivva  "$1" . Das galgá leat advearba "eahkes".
     .example-1 = Rahpandilálašvuođa maŋŋá eahket joatkašuvai konsearttain Sajosa auditorios.
 
-## !!
-real-eannet-eanet = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Jus oaivvildat advearbba, de galgá leat okta "n".
-    .example-1 = Earenoamážit jus ii luohte eannet iežat intuišuvdnii ja jierpmálašvuhtii, de manná duinna hui bures.
-
 real-erret-earret = Diftoŋgameattáhus
     .desc = Don leat čállán vokála "e". Das galgá leat diftoŋga "ea".
     .example-1 = Eandalit čáhppes beana lea buot divraseamos borramuš, čállá Kitti erret eará dán nuppi mátkkereivves Thailánddas.
     .ref-1 = 
 
-## !!
 real-Ess-PrfPrc = Konsonántameattáhus
     .desc = Orru leamen čállinmeattáhus sáni "$1" guovddáškonsonánttas. Don leat čállán substantiivva essiivvas. Galgá go leat vearba perfeakta partisihppahámis?
     .example-1 = Sámegielat oahpaheddjiid háhkkan lea stuorra hástalussan dáin skuvllain.
+    .example-2 = Romiskurču lea jiekŋabaji suddančáziid gohppan ceakko skurču, mii lea álbmotmeahci merkejuvvon luottaid guoras.
 
 real-Ess-PrsSg1 = Čállinmeattáhus dán oktavuođas
     .desc = Don leat čállán substantiivva essiivvas  "$1" . Jus oaivvildat vearbba 1. persovnna ovttaidlogus, de galgá leat  "€1" .
@@ -457,22 +446,19 @@ real-first-aá = Akseanta-a meattáhus
     .example-22 = Ballu čarvvui ráttis ja geahččalin garvit ášši. #real-rátti-ratti 
     .example-23 = Sihkkaris gáldut geaiguin Nordlys aviisa lea hupman, lohket dievddu čukkohallan máŋgii rátti ja čoavjji bokte. #real-rátti-ratti 
     .example-24 = Ja ii manannge šat guhká go ovddabealde sábmái ieš Rádjeoaivi, mii lea dego čuorvvasmearka gaskku dán meahcceguovllu. #real-sábmái-sabmái
-    
-## !! Dás orru gánnáheame "suhkkes máhcahat"
-real-gaskkii-gaskii = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Jus oaivvildat postposišuvnna, de galgá leat gievrrasdássi "sk".
-    .example-1 = Dat bovttii garra vuosteháguid muhtun bargiid gaskkii, go oaivvildedje ahte oskuáššiid
 
-## !! Dát leat máhcahat-evttohus
+real-gaskkii-gaskii = Konsonántameattáhus
+    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Don leat čállán vearbba "$1". Jus oaivvildat postposišuvnna dahje advearbba, de galgá guovddáškonsonánta leat gievrrasdásis "€1".
+    .example-1 = Dat bovttii garra vuosteháguid muhtun bargiid gaskkii, go oaivvildedje ahte oskuáššiid.
+
 real-geahčalii-geahččalii = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Oaivvildatgo geahččat-vearbba konditionálahámi "geahčalii" vai geahččalit-hámi 3. persovnna hámi "geahččalii"?
+    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Oaivvildatgo geahččat-vearbba konditionálahámi "$1" vai geahččalit-vearbba 3. persovnna hámi "€1"?
     .example-1 = Gabrielsen jovssai spábba ja Guovdageainnu moallaalmmai geahčalii boahtit ovddal.
 
-## !!
 real-geahčalin-geahččalin = Konsonántameattáhus
-    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Oaivvildatgo geahččat-vearbba konditionálahámi "geahčalin" vai geahččalit-hámi 1. persovnna hámi "geahččalin"?
+    .desc = Orru leamen čállinmeattáhus guovddáškonsonánttas. Oaivvildatgo geahččat-vearbba konditionálahámi "$1" vai geahččalit-vearbba 1. persovnna hámi "€1"?
     .example-1 = Go geahčalin jearrat manne nu máŋgii fertii mu bissehit, de vástidii " Dát ii gula dutnje.
-    .example-2 = In leat transkriberen, muhto geahčalin buoremus ládje oažžut
+    .example-2 = In leat transkriberen, muhto geahčalin buoremus ládje oažžut.
 
 real-geahčes-geažes_geahčen = Čállinmeattáhus dán oktavuođas
     .desc = Don leat čállán "geahččat"-vearbba gohččunvuogi "$1". Oaivvildat go postposišuvnna "geahčen" vai "geažes"?
@@ -520,7 +506,7 @@ real-guovddáškonsonánta = Konsonántameattáhus
     .example-10 = Lea oainnat nu ahte bohtet Suoma bealde deikke oasttit guliid.
     .example-11 = Beaivet lea dábálaš váccašit márkanis, guovlat mii fállojuvvo, ja soaitá vel oasttit dujiid, biepmuid dahje eará.
     .example-12 = Jos mis livčče basttat, de fitnodat livčče ferten oasttit mis bálvalusaid ja mii leimmet beassat dalle ieža mearredit goas min mielas lea buoremussan gáldet iežamet čilge namahis boazodoalli.
-    .example-13 = Leat smávit áššit main sii eai leat ovttaoaivilis, nu ahte mii geahčalit ain bargat oažžut šiehtadusa, muitala NSR šiehtadallanjoavkku jođiheaddji Klemet Erland Hætta. 
+    .example-13 = Leat smávit áššit main sii eai leat ovttaoaivilis, nu ahte mii geahčalit ain bargat oažžut šiehtadusa, muitala NSR šiehtadallanjoavkku jođiheaddji Klemet Erland Hætta. # real-geahčalit-geahččalit
     .example-14 = Dál ii leat šat guhkki din biddjui, gullui vilgessáhpan gii ovddemusas lei dieđiheame. 
     .example-15 = Go suohkanrádji ođđasit áiggi bidjui Unjárgga (Nesseby) ja Čáhcesullo gaskal, de bidjui ge dat juste dakko (Niemi 1983 : 190).
     .example-16 = Seammás lea balus ahte Guovdageainnu suohkan viggá dasto das beassadit eret, go lea gullán ahte háliidit priváhta oamastussii dálá giliviesu, mii lea dološ skuvlainternáhtta. 
@@ -585,6 +571,9 @@ real-guovddáškonsonánta = Konsonántameattáhus
     .example-75 = Dán čavčča loahpahuvvo okta golbmajahkásaš našunála prošeakta gos dutkit leat lohkan rievssahiid ja iskkan makkár guovlluin leat hui unnán rievssahat. #real-PrsSg1-PrfPrc
     .example-76 = Jos háliidat báddet vuoras olbmuid de oažžut mis luoikkasin báddenmašiinna.
     .example-77 = Studeanta ferte ceavzzit goappašiid eksámeniid. # real-Derh-Inf 
+    .example-78 = Dohkko sáhttále buot heargegilvaleaddjit oassálastit. # real-dohkko-dohko 
+    .example-79 = Mánát sáhttet dohkko gahččat ja duššat. # real-dohkko-dohko 
+    .example-80 = Earenoamážit jus ii luohte eannet iežat intuišuvdnii ja jierpmálašvuhtii, de manná duinna hui bures. # real-eannet-eanet 
     
 real-hallan = Boasttusojaheapmi
     .desc = Don leat čállán vearbba  "$1". "-hallat" passiivvas ii rievdda goassege maŋemus a-vokála.
@@ -951,4 +940,4 @@ syn-uvvot-passive-active = Cealkkameattáhus
     .ref-2 = Mikalsen1993:17
 
 typo = Čállinmeattáhus
-    .desc = Hápmi ii leat sátnelisttus.
+    .desc = Dárkkis sáni riektačállima.
