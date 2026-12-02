@@ -927,7 +927,7 @@ syn-short-gen =
     .example-3 = Mun orun dáppe dassážii fas boahtá johka mu eatnan ala, lohká Návuonbađa boanda Gunnar S. Mun orun dáppe dassážii fas boahtá johka mu eatnama ala, lohká Návuonbađa boanda Gunnar S.
 
 syn-super = Komparerenmeattáhus
-    .desc = Don leat čállán "eanemus {$1". Galgá go baicce adjektiivva kompareret? 
+    .desc = Don leat čállán "eanemus $1". Galgá go baicce adjektiivva kompareret? 
     .example-1 = Earet eará Guovdageainnu eanemus bivnnuhis sajis, Juhls Silver Gallerys, dánsunoahpaheaddjis, Beyoncés ja orodettiin Ođđa Zealánddas.
     .example-2 = Danne lea eanemus lunddolaš earuhit iešguđet doaimmaid maid Sámediggi čađaha.
     .example-3 = Logut maid geavahit kápihttalis, leat goitge dat maid atnit eanemus rievttes lohkun mat leat oažžumis dássážii.
