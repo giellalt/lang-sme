@@ -2658,7 +2658,7 @@ SET CURRENCY-GEN = CURRENCY + Gen ;
 SET NOT-CURRENCY-GEN = N - CURRENCY-GEN ;
 
 
-LIST NUMUNIT = "čuohti" "duhát" "miljon" "millijovdna" "milliovdna" "mill" "milj" "miljo" "miljarda" "miljárda" "mrd";
+LIST NUMUNIT = "čuohti" "duhát" "miljon" "miljovdna" "millijovdna" "milliovdna" "mill" "milj" "miljo" "miljarda" "miljárda" "mrd";
 
 LIST KIND = (".*šládja"r)  ;
 
@@ -14108,10 +14108,20 @@ SUBSTITUTE (&msyn-numphrase-sgill) (co&msyn-numphrase-sgill) TARGET (SUGGEST);
 
 # Comitative numeral phrase
 
+# A currency's singular comitative can be disambiguated as plural locative.
+ADD:msyn-numphrase-sgcom (&msyn-numphrase-sgcom) TARGET NUMUNIT + (Num Sg Acc) OR NUMUNIT + (Num Sg Gen) IF (-1 (Num Arab)) (1 (N Pl Loc) + Sem/Curr);
+
+COPY:msyn-numphrase-sgcom (Sg Com SUGGEST) EXCEPT (Sg Acc) OR (Sg Gen) TARGET NUMUNIT + (Num &msyn-numphrase-sgcom);
+
+ADDRELATION ($2 LEFT) NUMUNIT + (Num &msyn-numphrase-sgcom) TO (-1 (Num Arab));
+ADDRELATION ($3 RIGHT) NUMUNIT + (Num &msyn-numphrase-sgcom) TO (1 (N Pl Loc) + Sem/Curr);
+
 # Noun
 
 
 ADD:msyn-numphrase-sgcom (&msyn-numphrase-sgcom) TARGET (N Pl Com) OR (N Pl Loc) IF (*-1 (Num Sg Com) OR (Num Pl Com) OR (Num Sg Acc) OR ONE + (Num Sg Gen) BARRIER NOT-Attr - PrfPrc - GRADE-ADV  - (A <AttrPred> Sg Nom) - (A <AttrPred> Sg Gen) - (A <AttrPred> Sg Acc) - (Pcle Foc/Neg-ge) - (Pcle Foc/Pos-ge) OR JAHKASAS LINK NEGATE -1 KLASS) 
+(NEGATE -1 NUMUNIT + (Num &msyn-numphrase-sgcom))
+(NEGATE 0 (N Pl Loc) + Sem/Curr LINK -1 NUMUNIT + (Num Sg Com) LINK -1 (Num Arab))
 (NEGATE *-1 ("okta") OR ("1") BARRIER NOT-Attr - PrfPrc)
 (NEGATE *-1 (Num Sem/Year) BARRIER NOT-Attr - PrfPrc)
 (NEGATE *-1 (Num Rom) BARRIER NOT-Attr - PrfPrc)
@@ -14415,7 +14425,7 @@ COPY:msyn-sgcom-ess (Ess SUGGEST) EXCEPT (Sg Com &msyn-sgcom-ess) TARGET (N &msy
 
 #DELETE SECOND ROUND
 
-ADD:xsyn-sg-not-pl-after-num (&syn-sg-not-pl-after-num) TARGET (N Pl) IF (NEGATE 0 PL-NOUN OR (N Sg) OR &real)(*-1 Num - Sem/Date - Sem/Year - Cmp/SplitR - Ord - Span - <spelled> - (".*%") BARRIER NPNH OR (".*%") OR CC OR Sem/Measr OR Num OR Ord OR (N Gen) OR JAHKASAS LINK NOT 0 Span OR Sem/Year LINK NEGATE *-1 KLASS OR NUMMAR OR ("diibmu") OR ("dii" ABBR))(NEGATE 0 (Pl Loc) LINK *-1 (Num Sg Nom) OR (Num Arab Sg Acc) OR (Num Arab Sg Gen) OR ONE BARRIER NPNH)(NONE p <RS-Com-Any> OR <TH-Com-Any>)(NEGATE 0 @>P LINK *-1 Num BARRIER NPNH LINK 0 §ANYROLE)
+ADD:xsyn-sg-not-pl-after-num (&syn-sg-not-pl-after-num) TARGET (N Pl) IF (NEGATE 0 PL-NOUN OR (N Sg) OR &real)(NEGATE -1 NUMUNIT + (Num &msyn-numphrase-sgcom))(NEGATE 0 (N Pl Loc) + Sem/Curr LINK -1 NUMUNIT + (Num Sg Com) LINK -1 (Num Arab))(*-1 Num - Sem/Date - Sem/Year - Cmp/SplitR - Ord - Span - <spelled> - (".*%") BARRIER NPNH OR (".*%") OR CC OR Sem/Measr OR Num OR Ord OR (N Gen) OR JAHKASAS LINK NOT 0 Span OR Sem/Year LINK NEGATE *-1 KLASS OR NUMMAR OR ("diibmu") OR ("dii" ABBR))(NEGATE 0 (Pl Loc) LINK *-1 (Num Sg Nom) OR (Num Arab Sg Acc) OR (Num Arab Sg Gen) OR ONE BARRIER NPNH)(NONE p <RS-Com-Any> OR <TH-Com-Any>)(NEGATE 0 @>P LINK *-1 Num BARRIER NPNH LINK 0 §ANYROLE)
 (NEGATE 0 Gen LINK 1 (N Sg)); 
 COPY:syn-sg-not-pl-after-num (Sg SUGGEST) EXCEPT (Err/Orth Pl &syn-sg-not-pl-after-num) BEFORE CASE TARGET (Pl &syn-sg-not-pl-after-num) ;
     #$ Nissonjoavkkuid loahppačiekčamat álget diibmu golmmas ja {dievddojoavkkuid} fas diibmu beal viđas.
