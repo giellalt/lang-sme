@@ -1508,6 +1508,8 @@ LIST CITATION = "«" "“" "\"" "„" "‟" "'" "‹" "‘" "‚" "‛" "❛" "�
 LIST HYPHEN = "-" ;
 LIST ¶ = ¶;
 LIST LEFT-QUOT = "«" "“" "„"  "‟" "‹" "‘" "‚" "‛" "❛" "❝" "❮" "〝" "〟"; 
+LIST RIGHT-QUOT = "»" "“" "\"" "'" "›" "’" "❜" "❞" "❯" "〞" "＂"
+    "«" "‹" "❮" "‛" "❛" "❝" "”" ;
 LIST INVALID-LEFT-QUOTE = ("\"" PUNCT) ("'" PUNCT)
     ("«" PUNCT LEFT) ("“" PUNCT LEFT) ("„" PUNCT LEFT)
     ("‟" PUNCT LEFT) ("‹" PUNCT LEFT) ("‘" PUNCT LEFT)
@@ -14824,6 +14826,34 @@ COPY:punct-aistton-left-spelled KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aist
 COPY:punct-aistton-left-sugg KEEPORDER (VSTR:"”$1"S SUGGESTWF) TARGET (&punct-aistton-left) IF
         (NOT 0 COERROR)
         (1 &punct-aistton-left LINK 0 COERROR LINK 0 ("<(.*)>"r))
+        (NOT 0 SUGGESTWF)
+        ;
+
+ADD:punct-aistton-right (&punct-aistton-right) TARGET RIGHT-QUOT - ("”") - Err/Orth IF
+        (NOT 0 <SpaceOnLeftSide>)
+        ((0 <SpaceOnRightSide> OR <LastCohort> OR <LastCohortOfParagraph>) OR (1 PPUNCT OR CLB))
+        (-1 WORD - (?))
+        ;
+
+ADD:punct-aistton-right-link (&punct-aistton-right COERROR) TARGET WORD - (?) IF
+        (1 &punct-aistton-right)
+        ;
+
+ADD:punct-aistton-right-spelled-word (SUGGESTWF) TARGET (<spelled> COERROR &punct-aistton-right) ;
+
+ADDRELATION:punct-aistton-right-rel (LEFT) (&punct-aistton-right) TO
+        (-1 COERROR + &punct-aistton-right)
+        ;
+
+COPY:punct-aistton-right-spelled KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aistton-right) IF
+        (NOT 0 COERROR)
+        (-1 <spelled> + COERROR + &punct-aistton-right)
+        (NOT 0 SUGGESTWF)
+        ;
+
+COPY:punct-aistton-right-sugg KEEPORDER (VSTR:"$1”"S SUGGESTWF) TARGET (&punct-aistton-right) IF
+        (NOT 0 COERROR)
+        (-1 &punct-aistton-right LINK 0 COERROR LINK 0 ("<(.*)>"r))
         (NOT 0 SUGGESTWF)
         ;
 
