@@ -1508,6 +1508,11 @@ LIST CITATION = "«" "“" "\"" "„" "‟" "'" "‹" "‘" "‚" "‛" "❛" "�
 LIST HYPHEN = "-" ;
 LIST ¶ = ¶;
 LIST LEFT-QUOT = "«" "“" "„"  "‟" "‹" "‘" "‚" "‛" "❛" "❝" "❮" "〝" "〟"; 
+LIST INVALID-LEFT-QUOTE = ("\"" PUNCT) ("'" PUNCT)
+    ("«" PUNCT LEFT) ("“" PUNCT LEFT) ("„" PUNCT LEFT)
+    ("‟" PUNCT LEFT) ("‹" PUNCT LEFT) ("‘" PUNCT LEFT)
+    ("‛" PUNCT LEFT) ("❛" PUNCT LEFT) ("❝" PUNCT LEFT)
+    ("❮" PUNCT LEFT) ("〝" PUNCT LEFT) ("〟" PUNCT LEFT) ;
 
 LIST OKTA = "akta" "okta";
 LIST go = "go" ;
@@ -14794,18 +14799,26 @@ COPY:syn-illative-agent-with-hallat-passive (Ill SUGGEST) EXCEPT (Loc &syn-illat
 
 
 	# 1. Add error tags:
-ADD:punct-aistton-left (&punct-aistton-left) TARGET ("\"" PUNCT) IF
+ADD:punct-aistton-left (&punct-aistton-left) TARGET INVALID-LEFT-QUOTE IF
         (0 (<firstCohort>) OR <SpaceOnLeftSide>)
         (NOT 0 <SpaceOnRightSide>)
-        (1 WORD - <spelled>)
+        (1 WORD - (?))
         ;
 
-ADD:punct-aistton-left-link (&punct-aistton-left COERROR) TARGET WORD - <spelled> IF
+ADD:punct-aistton-left-link (&punct-aistton-left COERROR) TARGET WORD - (?) IF
         (-1 &punct-aistton-left)
         ;
 
+ADD:punct-aistton-left-spelled-word (SUGGESTWF) TARGET (<spelled> COERROR &punct-aistton-left) ;
+
 ADDRELATION:punct-aistton-left-rel (RIGHT) (&punct-aistton-left) TO
         (1 COERROR + &punct-aistton-left)
+        ;
+
+COPY:punct-aistton-left-spelled KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aistton-left) IF
+        (NOT 0 COERROR)
+        (1 <spelled> + COERROR + &punct-aistton-left)
+        (NOT 0 SUGGESTWF)
         ;
 
 COPY:punct-aistton-left-sugg KEEPORDER (VSTR:"”$1"S SUGGESTWF) TARGET (&punct-aistton-left) IF
