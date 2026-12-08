@@ -14801,10 +14801,58 @@ COPY:syn-illative-agent-with-hallat-passive (Ill SUGGEST) EXCEPT (Loc &syn-illat
 
 
 	# 1. Add error tags:
-ADD:punct-aistton-left (&punct-aistton-left) TARGET INVALID-LEFT-QUOTE IF
+ADD:punct-aistton-both (&punct-aistton-both) TARGET INVALID-LEFT-QUOTE IF
         (0 (<firstCohort>) OR <firstCohortOfParagraph> OR <SpaceOnLeftSide>)
         (NOT 0 <SpaceOnRightSide>)
         (1 WORD - (?))
+        (2 RIGHT-QUOT - ("”") - Err/Orth)
+        (NOT 2 <SpaceOnLeftSide>)
+        ((2 <SpaceOnRightSide> OR <LastCohort> OR <LastCohortOfParagraph>) OR (3 PPUNCT OR CLB))
+        ;
+
+ADD:punct-aistton-both-link (COERROR) TARGET PPUNCT IF
+        (-2 &punct-aistton-both)
+        ;
+
+ADD:punct-aistton-both-word (&punct-aistton-both COERROR) TARGET WORD - (?) IF
+        (-1 &punct-aistton-both)
+        (1 COERROR)
+        ;
+
+ADD:punct-aistton-both-spelled-word (SUGGESTWF) TARGET (<spelled> COERROR &punct-aistton-both) ;
+
+COPY:punct-aistton-both-word-sugg KEEPORDER (VSTR:"$1"S SUGGESTWF) TARGET (&punct-aistton-both COERROR) IF
+        (NOT 0 <spelled>)
+        (0 ("<(.*)>"r))
+        (NOT 0 SUGGESTWF)
+        ;
+
+ADDRELATION:punct-aistton-both-rel (RIGHT) (&punct-aistton-both) TO
+        (2 COERROR)
+        ;
+
+COPY:punct-aistton-both-left-sugg KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aistton-both) IF
+        (NOT 0 COERROR)
+        (NOT 0 SUGGESTWF)
+        ;
+
+COPY:punct-aistton-both-right-sugg KEEPORDER ("”"S SUGGESTWF) TARGET (COERROR) IF
+        (-2 &punct-aistton-both)
+        (NOT 0 SUGGESTWF)
+        ;
+
+ADD:punct-aistton-left (&punct-aistton-left) TARGET INVALID-LEFT-QUOTE IF
+        (NOT 0 &punct-aistton-both)
+        (0 (<firstCohort>) OR <firstCohortOfParagraph> OR <SpaceOnLeftSide>)
+        (NOT 0 <SpaceOnRightSide>)
+        (1 WORD - (?))
+        ;
+
+ADD:punct-aistton-right (&punct-aistton-right) TARGET RIGHT-QUOT - ("”") - Err/Orth IF
+        (NOT -2 &punct-aistton-both)
+        (NOT 0 <SpaceOnLeftSide>)
+        ((0 <SpaceOnRightSide> OR <LastCohort> OR <LastCohortOfParagraph>) OR (1 PPUNCT OR CLB))
+        (-1 WORD - (?))
         ;
 
 ADD:punct-aistton-left-link (&punct-aistton-left COERROR) TARGET WORD - (?) IF
@@ -14827,12 +14875,6 @@ COPY:punct-aistton-left-sugg KEEPORDER (VSTR:"”$1"S SUGGESTWF) TARGET (&punct-
         (NOT 0 COERROR)
         (1 &punct-aistton-left LINK 0 COERROR LINK 0 ("<(.*)>"r))
         (NOT 0 SUGGESTWF)
-        ;
-
-ADD:punct-aistton-right (&punct-aistton-right) TARGET RIGHT-QUOT - ("”") - Err/Orth IF
-        (NOT 0 <SpaceOnLeftSide>)
-        ((0 <SpaceOnRightSide> OR <LastCohort> OR <LastCohortOfParagraph>) OR (1 PPUNCT OR CLB))
-        (-1 WORD - (?))
         ;
 
 ADD:punct-aistton-right-link (&punct-aistton-right COERROR) TARGET WORD - (?) IF
