@@ -3312,3 +3312,24 @@ REMOVE:longest-match SUB:1 ("<.*>"r) + Err/Any (0t Err/Any ^ Err/SpaceCmp ^ Prop
 	# Remove all Cmp/Cit readings unless it is the only one:
 REMOVE:CmpCit SUB:* (Cmp/Cit);
 	## Gps-bátti son čuovui dassážii go dat játtai.
+
+	# cg-mwesplit copies all the tags of a multiword cohort to every part it splits it into,
+	# so each part would be marked as the first and the last cohort of the paragraph (or of the text).
+	# That is wrong for the grammars after the split: <LastCohortOfParagraph> is a delimiter, so an
+	# MWE at the end of a paragraph would split the window in the middle of the MWE.
+	# The main reading is the last part of the MWE, the subreadings are the earlier parts.
+	# Replace the tags that do not belong to a part with <MWE-part>.
+LIST <LastCohort> = <LastCohort> ;
+LIST <LastCohortOfParagraph> = <LastCohortOfParagraph> ;
+LIST <firstCohort> = <firstCohort> ;
+LIST MWE-LAST-COHORT-TAGS = <LastCohort> <LastCohortOfParagraph> ;
+LIST MWE-FIRST-COHORT-TAGS = <firstCohort> <firstCohortOfParagraph> ;
+LIST <MWE-part> = <MWE-part> ;
+
+SUBSTITUTE:mwe-not-last SUB:1 MWE-LAST-COHORT-TAGS (<MWE-part>) TARGET MWE-LAST-COHORT-TAGS ;
+SUBSTITUTE:mwe-not-last SUB:2 MWE-LAST-COHORT-TAGS (<MWE-part>) TARGET MWE-LAST-COHORT-TAGS ;
+SUBSTITUTE:mwe-not-last SUB:3 MWE-LAST-COHORT-TAGS (<MWE-part>) TARGET MWE-LAST-COHORT-TAGS ;
+SUBSTITUTE:mwe-not-first MWE-FIRST-COHORT-TAGS (<MWE-part>) TARGET MWE-FIRST-COHORT-TAGS IF (0 ("<.* .*>"r)) ;
+SUBSTITUTE:mwe-not-first SUB:1 MWE-FIRST-COHORT-TAGS (<MWE-part>) TARGET MWE-FIRST-COHORT-TAGS IF (0 ("<.* .* .*>"r)) ;
+SUBSTITUTE:mwe-not-first SUB:2 MWE-FIRST-COHORT-TAGS (<MWE-part>) TARGET MWE-FIRST-COHORT-TAGS IF (0 ("<.* .* .* .*>"r)) ;
+	## Váibet bealle jamas
