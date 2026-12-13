@@ -375,6 +375,9 @@ punct-rihkku = Rihkkomeattáhus
     .desc = Bija rihku sáni "$1" ovdal.
     .example-1 = Son livččii gal viššal muhto sus ii leat goassege dilli bargat.
 
+punct-double-stop = Čuokkismeattáhus
+    .desc = Leat guokte čuoggá, galgá leat dušše okta.
+
 real-aha-ada = Boasttusojaheapmi
     .desc = Don lean čállán genitiivva/akkusatiivva gehčosa "-ha" sánis "$1". Das galgá leat geažus "-da" "€1".
     .example-1 = Miesse- ja árranjuovvandoarjjaortnet galgá movttiidahttit ovdal ragaha ja ovdal juovllaid njuovvama ja dat guoská seamma bures guovlluide máttabealde Romssa go Romssas ja Finnmárkkus ja danne berrejit máksomearit leat ovttastuoru.

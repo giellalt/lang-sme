@@ -405,6 +405,9 @@ punct-rihkku = Comma error
     .desc = Comma before this word
     .ref-1 = 
 
+punct-double-stop = Punctuation error
+    .desc = There are two full stops, but there should only be one.
+
 # real-aaktit_aaktet = Spelling error
 #     .desc = Should be "áktit/áktet"
 #     .ref-1 =
