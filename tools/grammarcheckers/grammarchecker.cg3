@@ -15104,7 +15104,7 @@ LIST no-space-after-punct-OK-before = (")") ("/") ("!") ("?") (","); # «jna.)»
 
 #ADD:no-space-after-punct-mark (&no-space-after-punct-mark) TARGET (<NoSpaceAfterPunctMark>) IF (T:nextWordCrossSent) (NOT 1 no-space-after-punct-OK-before)(NEGATE 0 (A Arab));
 
-ADD:no-space-after-punct-mark (&no-space-after-punct-mark) TARGET (<NoSpaceAfterPunctMark>) IF (T:nextWordCrossSent LINK NOT 0 no-space-after-punct-OK-before)(NEGATE 0 (A Arab))(NEGATE 0 Sem/Sign LINK 1 Sem/Sign LINK 1 Sem/Sur)(NEGATE 1 (Num Arab Sg) OR (Num Sem/ID) LINK -1 (";") LINK -1 (Num Arab Sg) LINK *-1 ("ahki") BARRIER (*) - (Num Arab Sg) - (Num Sem/ID) - (";"))(NEGATE 0 (ABBR Gram/IAbbr) LINK 1 COMMA OR CITATION)(NEGATE 0 ("!") LINK 1 ("!"))(NEGATE 0 Sem/Date OR ABBR LINK 1 COMMA OR (";") OR (":"))(NEGATE 0 ("..."))(NEGATE 0 COMMA LINK 1 ("." CLB))(NEGATE 0 ( "." CLB) OR ( "?" CLB) OR ( "!" CLB) OR ( "," CLB) LINK *1> ("»") OR (""") OR ("'")) (NEGATE 0 ( "?" CLB) OR ( "!" CLB) LINK *1> ( "?" CLB) OR ( "!" CLB))(NEGATE 0 (")") LINK -1 ABBR)(NEGATE 0 ABBR LINK 1 (")")) ;
+ADD:no-space-after-punct-mark (&no-space-after-punct-mark) TARGET (<NoSpaceAfterPunctMark>) IF (T:nextWordCrossSent LINK NOT 0 no-space-after-punct-OK-before)(NEGATE 0 (A Arab))(NEGATE 0 Sem/Sign LINK 1 Sem/Sign LINK 1 Sem/Sur)(NEGATE 1 (Num Arab Sg) OR (Num Sem/ID) LINK -1 (";") LINK -1 (Num Arab Sg) LINK *-1 ("ahki") BARRIER (*) - (Num Arab Sg) - (Num Sem/ID) - (";"))(NEGATE 0 (ABBR Gram/IAbbr) LINK 1 COMMA OR CITATION)(NEGATE 0 ("!") LINK 1 ("!"))(NEGATE 0 ("." CLB) LINK T:nextWordCrossSent LINK 0 ("." CLB))(NEGATE 0 Sem/Date OR ABBR LINK 1 COMMA OR (";") OR (":"))(NEGATE 0 ("..."))(NEGATE 0 COMMA LINK 1 ("." CLB))(NEGATE 0 ( "." CLB) OR ( "?" CLB) OR ( "!" CLB) OR ( "," CLB) LINK *1> ("»") OR (""") OR ("'")) (NEGATE 0 ( "?" CLB) OR ( "!" CLB) LINK *1> ( "?" CLB) OR ( "!" CLB))(NEGATE 0 (")") LINK -1 ABBR)(NEGATE 0 ABBR LINK 1 (")")) ;
 	#$ Erenoamážit ruoŧa gáldut čuoččuhit ahte sámiin ii leat leamaš iežaset metálladiŋggaid buvttadus. Muhtin girjjis sámi kultuvrra birra čuoččuhuvvo ahte «Datni lea áidna metálla maid sámit leat ieža gieđahallan....» ja Vaapsteguovllus muitala nuppi girji: «Metállas eai ráhkadan sámit makkárge ruovttodoallobiergasa. Visot maid dárbbašii, son osttii, ja dat ii lean ollu ge.»
 	#$ Ráhkat seaguhusa bohttalii, ja biddju de viesu lusa ja de!!!
     #$ ILS árvvoštalai buot geahččalemiid mannan giđa maid {4.}, 7. ja 10. luohkáid ja vuođđokurssa oahppit čađahedje.
@@ -15375,6 +15375,20 @@ REMOVE:SuperfluousErrTags SUB:3 AllErrorTags IF (0/* AllErrorTags) (0/* NoErrorT
 
 # Speller suggestions rule - make sure the suggestions survive the cg mangling:
 ADD:spelled (typo SUGGESTWF) (<spelled>) IF (NEGATE -1 ("”") OR (""") OR ("“") OR ("”") OR ("„") OR ("‟") LINK 2 ("”") OR (""")) ;
+
+	# An ordinal (a number followed by a full stop) at the end of a sentence already has the full stop
+	# that ends the sentence, so there should be only one. Abbreviations with a full stop get this
+	# from the analyser (jna.. → jna.). For an ordinal, mwe-dis splits it into the number and a full stop,
+	# so there are two full stops in a row. The first one gets the error, the second one is COERROR.
+	# The sentence boundary is between the full stops, so use the cross sentence templates.
+ADD:double-stop (<double-stop> typo) TARGET ("." CLB) IF (0 (<NoSpaceAfterPunctMark>))(T:nextWordCrossSent LINK 0 ("." CLB)) ;
+ADD:double-stop-link (<double-stop> COERROR) TARGET (*) IF (T:prevWordCrossSent LINK 0 (<double-stop>) LINK NOT 0 (COERROR)) ;
+ADDRELATION:double-stop-rel (RIGHT) (COERROR) FROM (T:prevWordCrossSent LINK 0 (<double-stop>)) ;
+COPY:double-stop-sugg (VSTR:"$1"S SUGGESTWF) TARGET ("<(.*)>"r <double-stop>) IF
+        (NOT 0 (COERROR))
+        (NOT 0 (SUGGESTWF))    # don't COPY more than once
+        ;
+	#$ Sivat jáhkkit ahte riegádahtát ovdal vahku 36{..}${.}
 
 	#### Err/Orth rules - make sure all Err/Orth analyses are generated as the normative counterpart of itself:
 	# 1. Add a typo error tag if there is an Err/Orth tag __anywhere__ - including in subreadings:

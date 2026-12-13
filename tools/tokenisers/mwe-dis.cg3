@@ -27,6 +27,10 @@ DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" <LastCohortOfParagraph>;
 # Tags and sets #
 # ============= #
 
+	# The full stop that ends a sentence is the first cohort of the next window, as <.> is a delimiter,
+	# and the ordinal before it has a reading with <.> too.
+TEMPLATE nextDotCrossSent = (1 ("." CLB)) OR (0 (<<<) LINK *1> (>>>) BARRIER (>>>) LINK 1 ("." CLB)) ;
+
 SETS
 
 # I define end of clause and beginning of clause in a way so that the file
@@ -3290,7 +3294,15 @@ SELECT:fallback SUB:* (Err/SpaceCmp)(NEGATE 0/* Err/Spellrelax OR Err/MissingSpa
     
 SELECT (*) - Err/Any OR Err/SpaceCmp IF (0 Err/SpaceCmp);
 	#Tino's rule so the next ones will work 
-    
+
+# An ordinal (a number followed by a full stop) at the end of a sentence already has the full stop
+# that ends the sentence, so there should be only one. When it is followed by another full stop,
+# keep the reading that splits the ordinal into the number and a full stop (instead of the longest
+# match below), so that the two full stops can be marked as an error in the grammar checker,
+# like `jna..` which the analyser handles.
+SELECT:ordinal-double-stop SUB:1 (A Arab Ord CLBfinal) IF (0 ("<[0-9]+[.]>"r))(T:nextDotCrossSent) ;
+	## Sivat jáhkkit ahte riegádahtát ovdal vahku 36..
+
 # If we still have reanalyses, choose the longest tokenisation:
 	# Altså, først fjern alt som har fem nivå med subreadings, så med fire, så med tre etc.
 REMOVE:longest-match SUB:4 ("<.*>"r) (NEGATE 0t Err/Any ^ Err/SpaceCmp);
