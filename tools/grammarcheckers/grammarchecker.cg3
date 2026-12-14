@@ -14881,9 +14881,11 @@ COPY:punct-aistton-left-spelled KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aist
         (NOT 0 SUGGESTWF)
         ;
 
-COPY:punct-aistton-left-sugg KEEPORDER (VSTR:"”$1"S SUGGESTWF) TARGET (&punct-aistton-left) IF
+	# The quote mark's suggestion is the quote mark alone: divvun-suggest
+	# combines it with the word, which keeps its own form.
+COPY:punct-aistton-left-sugg KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aistton-left) IF
         (NOT 0 COERROR)
-        (1 &punct-aistton-left LINK 0 COERROR LINK 0 ("<(.*)>"r))
+        (1 &punct-aistton-left LINK 0 COERROR)
         (NOT 0 SUGGESTWF)
         ;
 
@@ -14903,9 +14905,9 @@ COPY:punct-aistton-right-spelled KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-ais
         (NOT 0 SUGGESTWF)
         ;
 
-COPY:punct-aistton-right-sugg KEEPORDER (VSTR:"$1”"S SUGGESTWF) TARGET (&punct-aistton-right) IF
+COPY:punct-aistton-right-sugg KEEPORDER ("”"S SUGGESTWF) TARGET (&punct-aistton-right) IF
         (NOT 0 COERROR)
-        (-1 &punct-aistton-right LINK 0 COERROR LINK 0 ("<(.*)>"r))
+        (-1 &punct-aistton-right LINK 0 COERROR)
         (NOT 0 SUGGESTWF)
         ;
 
@@ -15063,8 +15065,10 @@ SUBSTITUTE:RemoveNoSpaceAfterPunctMark (<NoSpaceAfterPunctMark>) (*) TARGET ("?"
 ADD:space-after-paren-beg      (&space-after-paren-beg)       TARGET (<spaceAfterParenBeg>) ;
 ADD:space-after-paren-beg-link (&space-after-paren-beg COERROR) TARGET (*) IF (-1 (<spaceAfterParenBeg>) ) ;
 ADDRELATION:space-after-paren-beg-rel (RIGHT) (&space-after-paren-beg) TO (1 (COERROR) LINK 0 (&space-after-paren-beg)) ;
-COPY:space-after-paren-beg-sugg (VSTR:"$1$2"S SUGGESTWF) TARGET ("<(.*)>"r &space-after-paren-beg) IF
-        (1 ("<(.*)>"r))
+	# Each cohort suggests only its own part: divvun-suggest adds the
+	# following word, whose DROP-PRE-BLANK drops the blank in between.
+ADD:space-after-paren-beg-drop-blank (DROP-PRE-BLANK) TARGET (COERROR &space-after-paren-beg) - (DROP-PRE-BLANK) ;
+COPY:space-after-paren-beg-sugg (VSTR:"$1"S SUGGESTWF) TARGET ("<(.*)>"r &space-after-paren-beg) IF
         (NOT 0 (COERROR))
         (NOT 0 SUGGESTWF)      # don't COPY more than once
         ;
@@ -15073,8 +15077,7 @@ COPY:space-after-paren-beg-sugg (VSTR:"$1$2"S SUGGESTWF) TARGET ("<(.*)>"r &spac
 ADD:space-before-paren-end (&space-before-paren-end)       TARGET (<spaceBeforeParenEnd>);
 ADD:space-before-paren-end-link (&space-before-paren-end COERROR) TARGET (*) IF (1 (<spaceBeforeParenEnd>) );
 ADDRELATION:space-before-paren-end-rel (LEFT) (&space-before-paren-end) TO (-1 (COERROR) LINK 0 (&space-before-paren-end));
-COPY:space-before-paren-end-sugg (VSTR:"$2$1"S SUGGESTWF) TARGET ("<(.*)>"r &space-before-paren-end) IF
-        (-1 ("<(.*)>"r))
+COPY:space-before-paren-end-sugg (VSTR:"$1"S SUGGESTWF DROP-PRE-BLANK) TARGET ("<(.*)>"r &space-before-paren-end) IF
         (NOT 0 (COERROR))
         (NOT 0 SUGGESTWF)      # don't COPY more than once
         ;
@@ -15084,10 +15087,11 @@ ADD:space-before-punct-mark (&space-before-punct-mark) TARGET (<SpaceBeforePunct
 	#$ Paltto (s. 37) «mánát sturrot/mun ieš boarásmuvan» {?}?
 ADD:space-before-punct-mark-link (&space-before-punct-mark COERROR) TARGET (*) IF (1 (<SpaceBeforePunctMark>) );
 ADDRELATION:space-before-punct-mark-rel (LEFT) (&space-before-punct-mark) TO (-1 (COERROR) LINK 0 (&space-before-punct-mark) );
-COPY:space-before-punct-mark-sugg (VSTR:"$2$1"S SUGGESTWF) TARGET ("<(.*)>"r &space-before-punct-mark) IF
-        (-1 ("<(.*)>"r))
+	# A punctuation mark may also have no-space-after-punct-mark: keep each
+	# error's suggestion to its own reading.
+COPY:space-before-punct-mark-sugg (VSTR:"$1"S SUGGESTWF DROP-PRE-BLANK) EXCEPT (&no-space-after-punct-mark) TARGET ("<(.*)>"r &space-before-punct-mark) - SUGGESTWF IF
         (NOT 0 (COERROR))
-        (NOT 0 (SUGGESTWF))    # don't COPY more than once
+        (NOT 0 (SUGGESTWF &space-before-punct-mark))    # don't COPY more than once
         ;
 	## vuosttu  ceggejit
 	## álgit gaikut.  Stoagus joatká
@@ -15097,8 +15101,9 @@ ADD:double-space-before (&double-space-before)     (<doubleSpaceBefore>);
 ADD:double-space-before-link (&double-space-before COERROR) TARGET (*) IF (T:nextWordCrossSent LINK 0 (<doubleSpaceBefore>)) ;
 ADDRELATION:double-space-before-rel ($2) (*) FROM (T:nextWordCrossSent LINK 0 (<doubleSpaceBefore>)) ; #SJUR WHY NOT LEFT OR RIGHT?
 ADDRELATION:double-space-before-rel (LEFT) (COERROR) FROM (T:nextWordCrossSent LINK 0 (<doubleSpaceBefore>)) ;
-COPY:double-space-before (VSTR:"$2\ $1"S SUGGESTWF) TARGET ("<(.*)>"r &double-space-before) IF
-        (T:prevWordCrossSent LINK 0 ("<(.*)>"r))
+	# The word suggests only itself: divvun-suggest joins it to the previous
+	# word with a single space.
+COPY:double-space-before (VSTR:"$1"S SUGGESTWF) TARGET ("<(.*)>"r &double-space-before) IF
         (NOT 0 (COERROR))
         (NOT 0 (SUGGESTWF))    # don't COPY more than once
         ;
@@ -15131,10 +15136,10 @@ ADD:no-space-after-punct-link (&no-space-after-punct-mark COERROR) TARGET (*) IF
 	#    also ensures that the correction will replace the word, not be appended to it):
 ADDRELATION:no-space-after-punct-rel (RIGHT) (COERROR) FROM (T:prevWordCrossSent LINK 0 (<NoSpaceAfterPunctMark>)) ;
 	# 4. Add suggestions
-COPY:no-space-after-punct-sugg (VSTR:"$1\ $2"S SUGGESTWF) TARGET ("<(.*)>"r &no-space-after-punct-mark) IF
-        (T:nextWordCrossSent LINK 0 ("<(.*)>"r))
+	#    The mark suggests itself and a space; divvun-suggest adds the word.
+COPY:no-space-after-punct-sugg (VSTR:"$1\ "S SUGGESTWF) EXCEPT (&space-before-punct-mark) TARGET ("<(.*)>"r &no-space-after-punct-mark) - SUGGESTWF IF
         (NOT 0 (COERROR))
-        (NOT 0 (SUGGESTWF))    # don't COPY more than once
+        (NOT 0 (SUGGESTWF &no-space-after-punct-mark))    # don't COPY more than once
         ;
 
 	# No space before parentheses - 1: add error tag on the target cohort:
@@ -15149,8 +15154,7 @@ ADD:no-space-before-parenthesis (&no-space-before-parent-start COERROR) TARGET (
 ADDRELATION:no-before-after-parenthesis (LEFT) (COERROR) FROM ( 1 (<NoSpaceBeforeParenBeg>)) ;
 
 	# No space before parentheses - 4: Add suggestions
-COPY:no-space-before-parenthesis (VSTR:"$2\ $1"S SUGGESTWF) TARGET ("<(.*)>"r &no-space-before-parent-start) IF
-        (-1 ("<(.*)>"r))
+COPY:no-space-before-parenthesis (VSTR:"\ $1"S SUGGESTWF) TARGET ("<(.*)>"r &no-space-before-parent-start) IF
         (NOT 0 (COERROR))
         (NOT 0 (SUGGESTWF))    # don't COPY more than once
         ;
@@ -15168,8 +15172,7 @@ ADD:no-space-after-parent-end (&no-space-after-parent-end COERROR) TARGET (*) IF
 ADDRELATION:no-space-after-parent-end (RIGHT) (COERROR) FROM (-1 (<NoSpaceAfterParenEnd>)) ;
 
 	# No space after parentheses - 4: Add suggestions
-COPY:no-space-after-parent-end (VSTR:"$1\ $2"S SUGGESTWF) TARGET ("<(.*)>"r &no-space-after-parent-end) IF
-        (1 ("<(.*)>"r))
+COPY:no-space-after-parent-end (VSTR:"$1\ "S SUGGESTWF) TARGET ("<(.*)>"r &no-space-after-parent-end) IF
         (NOT 0 (COERROR))
         (NOT 0 (SUGGESTWF))    # don't COPY more than once
         ;
@@ -15415,7 +15418,10 @@ COPY:punct-double-stop-sugg-abbr-split-dot (VSTR:"$1"S SUGGESTWF) TARGET ("<([.]
 ADD:punct-double-stop-ordinal (&punct-double-stop) TARGET (CLBfinal) IF (1 ("." CLB) LINK 0 (<NoSpaceAfterPunctMark>) LINK T:nextWordCrossSent LINK 0 ("." CLB)) ;
 ADD:punct-double-stop-link (&punct-double-stop COERROR) TARGET ("." CLB) IF (T:prevWordCrossSent LINK 0 ("." CLB) LINK T:prevWordCrossSent LINK 0 (CLBfinal &punct-double-stop))(NOT 0 (COERROR)) ;
 ADDRELATION:punct-double-stop-rel (RIGHT) (COERROR) FROM (T:prevWordCrossSent LINK 0 ("." CLB) LINK T:prevWordCrossSent LINK 0 (CLBfinal &punct-double-stop)) ;
-COPY:punct-double-stop-sugg-ordinal (VSTR:"$1."S SUGGESTWF) TARGET ("<(.*)>"r CLBfinal &punct-double-stop) IF
+	#    The number keeps its form and its own full stop follows it; the extra
+	#    full stop, the COERROR, is deleted.
+ADDRELATION:punct-double-stop-del (DELETE1) (COERROR) FROM (T:prevWordCrossSent LINK 0 ("." CLB) LINK T:prevWordCrossSent LINK 0 (CLBfinal &punct-double-stop)) ;
+COPY:punct-double-stop-sugg-ordinal (VSTR:"$1"S SUGGESTWF) TARGET ("<(.*)>"r CLBfinal &punct-double-stop) IF
         (NOT 0 (SUGGESTWF))    # don't COPY more than once
         ;
 	#$ Sivat jáhkkit ahte riegádahtát ovdal vahku {36..}‰{36.}
