@@ -66,7 +66,8 @@ endif # WANT_PHONETIC
 
 if WANT_CUSTOM_FSTS
 CUSTOM_FSTS+=analyser-lia_disamb-gt-desc.hfstol \
-			 generator-korp-gt-norm.hfstol
+			 generator-korp-gt-norm.hfstol \
+			 analyser-pmatchlia_disamb-gt-desc.hfst
 endif # WANT_CUSTOM_FSTS
 
 endif # CAN_HFST

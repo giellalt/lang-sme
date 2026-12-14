@@ -16,7 +16,7 @@ GT_LOCAL_COPY_FILTER_SRCS=
 if WANT_TOKENISERS
 
 # List generated regexes here:
-GENERATED_REGEXES=
+GENERATED_REGEXES=make-lia_disamb-CG-tags.regex
 
 endif # WANT_TOKENISERS
 

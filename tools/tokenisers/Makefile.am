@@ -26,7 +26,12 @@ GENRSRCS:=$(wildcard $(top_builddir)/src/fst/generated_files/smi-$(GTLANG)-*.lex
 
 ########################################################
 #### Add language-specific transducer targets here: ####
-
+if WANT_TOKENISERS
+if WANT_CUSTOM_FSTS
+GIELLA_LIA_PMHFST=tokeniser-lia_disamb-gt-desc.pmhfst
+GIELLA_CUSTOM_PMHFSTS=$(GIELLA_LIA_PMHFST)
+endif
+endif
 #################################################
 #### Add language-specific build rules here: ####
 
