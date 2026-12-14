@@ -15580,7 +15580,13 @@ SUBSTITUTE:msyn-compound-alone (/^&\(?!msyn-compound$\).*/r) (*) TARGET (/^&\(?!
 # rules found in one of them would replace the spelling error, so take the
 # error tags off them. A word that is the co-error of another error, such
 # as a quote mark, keeps that error's tag, which brings its suggestions in.
-SUBSTITUTE:spelled-no-errtags (/^&.*/r) (*) TARGET (<spelled>) + (/^&.*/r) - (COERROR) ;
+	# A misspelled numeral in a numeral phrase error is part of that error, with
+	# the speller's form in its suggestion: {máŋgá vuolggasajit}£{máŋga vuolggasaji}.
+	# Take the spelling error off the numeral, so there is only one error.
+SUBSTITUTE:numphrase-spelled (&typo SUGGESTWF) (*) TARGET (<spelled> &typo) - (&msyn-numphrase-sgnom) IF (0 (<spelled> &msyn-numphrase-sgnom)) ;
+SUBSTITUTE:numphrase-spelled (&typo) (*) TARGET (<spelled> &typo &msyn-numphrase-sgnom) ;
+
+SUBSTITUTE:spelled-no-errtags (/^&.*/r) (*) TARGET (<spelled>) + (/^&.*/r) - (COERROR) - (&msyn-numphrase-sgnom) ;
 
 # Only add the &typo tag if no other error tags:
 SUBSTITUTE (typo) (&typo) TARGET (typo) IF (NEGATE 0 (/^&.*/r));
