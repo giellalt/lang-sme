@@ -3757,7 +3757,8 @@ ADD:msyn-compound (&msyn-compound) TARGET (Err/SpaceCmp)(NEGATE 0 Err/MissingSpa
 	## Eikjok mielas sámi lihkadussii lei dábálaš gitta 1980-logu loahpa rádjái deattuhit ahte sámenissonat eai lean vuoluštuvvon steammaláhkai go davvi riikkalaš nissonat ja ahte sámeservodagas nissonat leat dásseárvosaččat almmái olbmuiguin ( ## davvi-riikkalaš
 
 
-COPY:compound (SUGGEST) EXCEPT (Err/SpaceCmp &msyn-compound) OR (Err/Orth Err/SpaceCmp &msyn-compound) OR (Err/Orth-nom-gen Err/SpaceCmp &msyn-compound) OR (Err/Orth-nom-acc Err/SpaceCmp &msyn-compound) OR (Err/Orth-a-á Err/SpaceCmp &msyn-compound) OR (Err/Spellrelax Err/SpaceCmp &msyn-compound) TARGET (Err/SpaceCmp);
+	# <cmp-sugg> marks the compound suggestions, see AFTER-SECTIONS.
+COPY:compound (SUGGEST <cmp-sugg>) EXCEPT (Err/SpaceCmp &msyn-compound) OR (Err/Orth Err/SpaceCmp &msyn-compound) OR (Err/Orth-nom-gen Err/SpaceCmp &msyn-compound) OR (Err/Orth-nom-acc Err/SpaceCmp &msyn-compound) OR (Err/Orth-a-á Err/SpaceCmp &msyn-compound) OR (Err/Spellrelax Err/SpaceCmp &msyn-compound) TARGET (Err/SpaceCmp) - SUGGEST ;
 
 ADD:msyn-unspace-compound (&msyn-unspace-compound) TARGET (Err/MissingSpace) OR (Err/MissingHyph) ;
 	## Sámediggeáirras Randi A. Skum ( NSR ) jearrá dasto odne gažaldagaid sámediggeráđđái ahte máid lea Sámediggeráđđi dássážii bargan čoavdindihti divatgažaldaga boazodoalus ja makkár strategiija lea Sámediggeráđis {ovddasguvlui} oažžun dihti vuoiggalaš divatortnega boazodollui.
@@ -15562,6 +15563,13 @@ ADD:uncorrected-typos (typo) (?) ;
 
 SUBSTITUTE (MWE) (*) TARGET MWE ;
 	## Guollefestivála geassemánus ja Riddu Riđđu suoidnemánus.
+	# A split compound is reported as msyn-compound alone. Other rules may
+	# also have tagged its analyses, and its suggestions, and copied them into
+	# suggestions in other cases; each would be an error of its own. Keep only
+	# the compound suggestions, and take the other error tags off.
+REMOVE:msyn-compound-alone (SUGGEST) - (<cmp-sugg>) IF (0 (Err/SpaceCmp &msyn-compound) - SUGGEST) ;
+SUBSTITUTE:msyn-compound-alone (/^&\(?!msyn-compound$\).*/r) (*) TARGET (/^&\(?!msyn-compound$\).*/r) IF (0 (Err/SpaceCmp &msyn-compound) - SUGGEST) ;
+
 
 
 #SUBSTITUTE (Gram/3syll) (*) TARGET Gram/3syll ;
