@@ -427,6 +427,31 @@ endif # WITH_OFST_TROPICAL
 	save stack $@\n\
 	quit\n" | $(HFST_XFST) -p $(MORE_VERBOSITY)
 
+# LIA version of the disamb, copypasta from above
+.generated/analyser-pmatchlia_disamb-gt-desc.hfst: .generated/analyser-pmatchdisamb-gt-desc.tmp.hfst \
+				filters/remove-dialect-tags.hfst               \
+				filters/remove-norm-comp-tags.hfst             \
+				filters/remove-derivation-position-tags.hfst   \
+				filters/remove-orig_lang-tags.hfst             \
+				filters/rename-POS_before_Der-tags.hfst        \
+				filters/remove-Err_SpaceCmp-strings.hfst       \
+				filters/remove-semantic-tags-before-derivations.hfst \
+					filters/remove-usage-tags.hfst
+	$(AM_V_HXFST)$(PRINTF) "read regex \
+			@\"filters/remove-usage-tags.hfst\"               \
+		.o. @\"filters/remove-derivation-position-tags.hfst\" \
+		.o. @\"filters/remove-dialect-tags.hfst\"             \
+		.o. @\"filters/remove-norm-comp-tags.hfst\"           \
+		.o. @\"filters/remove-orig_lang-tags.hfst\"           \
+		.o. @\"filters/rename-POS_before_Der-tags.hfst\"      \
+		.o. @\"filters/remove-semantic-tags-before-derivations.hfst\" \
+		.o. @\"filters/remove-Err_SpaceCmp-strings.hfst\"     \
+		.o. @\"$<\"                                           \
+		;\n\
+	invert net\n\
+	save stack $@\n\
+	quit\n" | $(HFST_XFST) -p $(MORE_VERBOSITY)
+
 # Regular disamb analysers here, all formats:
 .generated/analyser-disamb-gt-desc.%: .generated/analyser-disamb-gt-desc.tmp.%      \
 					filters/remove-orig_lang-tags.%           \
