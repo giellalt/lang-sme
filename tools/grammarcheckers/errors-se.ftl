@@ -66,10 +66,6 @@ lex-máŋggas-ollugat = Sátni ii heive
     .desc = Don leat čállán  "$1" . Dasa heive  "€1"  buorebut.
     .example-1 = Earát eai bovde nu máŋgasa dahje eai heajastala ge.
 
-lex-not-maŋga =  Sátni ii heive
-    .desc = Don leat čállán  "$1" . Dasa heive  "€1"  vai  "€2"  buorebut.
-    .example-1 = Man máŋga olbmo doppe ledje?
-
 lex-transitive = Sátni ii heive
     .desc = Don leat čállán vearbba  "$1" . Dat ii oro heiveme dán oktavuhtii. Oaivvildat go  "€1" ?
     .example-1 = Dasa lassin bargá suohkan dan ala ahte ovdánit iežas fálaldaga kvalitehta.
