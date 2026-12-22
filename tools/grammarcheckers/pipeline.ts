@@ -2,6 +2,7 @@ import * as cg3 from "./.divvun-rt/cg3.ts";
 import * as divvun from "./.divvun-rt/divvun.ts";
 import * as hfst from "./.divvun-rt/hfst.ts";
 import { Command, StringEntry } from "./.divvun-rt/mod.ts";
+import * as spell from "./.divvun-rt/spell.ts";
 import type { SpellerConfig } from "./.divvun-rt/divvun.ts";
 import spellerBase from "../spellcheckers/config.json" with { type: "json" };
 
@@ -46,7 +47,7 @@ export default function smeGramRelease(entry: StringEntry): Command {
   x = divvun.blanktag("errorwhitespace", x, { model_path: "analyser-gt-errorwhitespace.hfst" });
   x = divvun.cgspell("speller", x, {
     acc_model_path: "acceptor.default.hfst",
-    err_model_path: "errmodel.default.hfst",
+    err_model_path: "errmodel.default.dhfst",
     config: spellcheckerConfig as unknown as SpellerConfig,
   });
   x = cg3.vislcg3("postspell-valency", x, { model_path: "valency-postspell.bin" });
@@ -65,7 +66,7 @@ export function smeGram(entry: StringEntry): Command {
   x = divvun.blanktag("errorwhitespace", x, { model_path: "analyser-gt-errorwhitespace.hfst" });
   x = divvun.cgspell("speller", x, {
     acc_model_path: "acceptor.default.hfst",
-    err_model_path: "errmodel.default.hfst",
+    err_model_path: "errmodel.default.dhfst",
     config: spellcheckerConfig as unknown as SpellerConfig,
   });
   x = cg3.vislcg3("postspell-valency", x, { model_path: "valency-postspell.bin" });
@@ -73,6 +74,18 @@ export function smeGram(entry: StringEntry): Command {
   x = cg3.vislcg3("spell-sugg-filtering", x, { model_path: "spellchecker.bin" });
   x = cg3.vislcg3("gramcheck", x, { model_path: "grammarchecker.bin" });
   return divvun.suggest("suggestions", x, { model_path: "generator-gramcheck-gt-norm.hfstol" });
+}
+
+/**
+ * The speller on its own: each word of the text, whether it is correct, and
+ * suggestions for it.
+ */
+export function speller(entry: StringEntry): Command {
+  return spell.suggest("speller", entry, {
+    lexicon_path: "acceptor.default.dhfst",
+    mutator_path: "errmodel.default.dhfst",
+    config: SPELLER_BASE as unknown as SpellerConfig,
+  });
 }
 
 /**
@@ -87,7 +100,7 @@ export function localTest_dev(entry: StringEntry): Command {
   x = divvun.blanktag("errorwhitespace", x, { model_path: "@./analyser-gt-errorwhitespace.hfst" });
   x = divvun.cgspell("speller", x, {
     acc_model_path: "@./acceptor.default.hfst",
-    err_model_path: "@./errmodel.default.hfst",
+    err_model_path: "@./errmodel.default.dhfst",
     config: spellcheckerConfig as unknown as SpellerConfig,
   });
   x = cg3.vislcg3("postspell-valency", x, { model_path: "@./valency-postspell.cg3" });
@@ -109,7 +122,7 @@ export function localTestTrace_dev(entry: StringEntry): Command {
   x = divvun.blanktag("errorwhitespace", x, { model_path: "@./analyser-gt-errorwhitespace.hfst" });
   x = divvun.cgspell("speller", x, {
     acc_model_path: "@./acceptor.default.hfst",
-    err_model_path: "@./errmodel.default.hfst",
+    err_model_path: "@./errmodel.default.dhfst",
     config: spellcheckerConfig as unknown as SpellerConfig,
   });
   x = cg3.vislcg3("postspell-valency", x, { model_path: "@./valency-postspell.cg3", config: { trace: true } });
