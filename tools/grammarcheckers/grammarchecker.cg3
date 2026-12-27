@@ -527,6 +527,7 @@ LIST Err/Orth-any_OR_TV_IV = Err/Orth Err/Orth-a-á Err/Orth-nom-gen Err/Orth-no
 # Any Err that is NOT Err/Orth:
 LIST Err/Not-Orth = Err/Lex Err/DerSub Err/CmpSub Err/HyphSub Err/Hyph Err/MissingHyph Err/Spellrelax ;
 LIST Err/Any			= Err/Orth Err/Orth-a-á Err/Orth-nom-gen Err/Orth-nom-acc Err/Confused Err/Confused-Ess Err/Confused-ASgNom Err/Confused-NomAgIll Err/Confused-DerPassPrsSg3 Err/Lex Err/DerSub Err/CmpSub Err/HyphSub Err/SpaceCmp Err/Spellrelax Err/MissingHyph Err/MissingSpace ;
+SET Err/Any-but-Orth = Err/Any - (Err/Orth) ;
 
 # All Error tags
 SET AllErrorTags = Err/Orth-any OR Err/Not-Orth ;
@@ -11272,7 +11273,7 @@ COPY:msyn-kkun-kon (PrfPrc SUGGEST) EXCEPT (Ind Prs Sg1 &msyn-kkun-kon) TARGET (
 	# --------------------
 	
 	
-ADD:msyn-Sg3-ConNeg (&msyn-Sg3-ConNeg) TARGET (V Cond Prs Sg3) - Err/Any OR BE + Sg3 - Err/Any IF (*-1 Neg - <spelled> BARRIER NOT-NP-HEAD-COMMA-CC-Adv-Neg OR (Sg Nom) LINK NEGATE 1 COMMA OR (".*ge"r)) (NEGATE *-1C (Pron Sg3 Nom) OR Rel BARRIER (*) - Adv - Pcle  LINK *-1 Neg BARRIER NOT-NP-HEAD-COMMA-CC-Adv-Neg)(NEGATE 0 ConNeg - Err/Orth)(NEGATE -1 COMMA OR Rel);
+ADD:msyn-Sg3-ConNeg (&msyn-Sg3-ConNeg) TARGET (V Cond Prs Sg3) - Err/Any OR (V Cond Prs Sg3 Err/Orth) - Err/Any-but-Orth OR BE + Sg3 - Err/Any IF (*-1 Neg - <spelled> BARRIER NOT-NP-HEAD-COMMA-CC-Adv-Neg OR (Sg Nom) LINK NEGATE 1 COMMA OR (".*ge"r)) (NEGATE *-1C (Pron Sg3 Nom) OR Rel BARRIER (*) - Adv - Pcle  LINK *-1 Neg BARRIER NOT-NP-HEAD-COMMA-CC-Adv-Neg)(NEGATE 0 ConNeg - Err/Orth)(NEGATE -1 COMMA OR Rel);
 	##  Náhkkedikšun ja - goarrun lea nu árbevirolaš bargu ahte earálágan oahpahus go dat man láhkai lea ohppojuvvon boares áiggi rájes, ii {buoridivččii} sámiid ruhtadili iige dat heivešii kultuvrralaš prográmmii nu mo skuvla dan lea jurddašan.
 	## Ale, son lea hui nuoskkis odne, nissonášši,» Áne beasahallá.
 
@@ -11284,8 +11285,9 @@ ADDRELATION:msyn-Sg3-ConNeg (LEFT $2) (ConNeg &msyn-Sg3-ConNeg) TO (-1 (Neg &msy
 
 	# The tokeniser splits iige/eaige/inge into Neg + ge, so the rules above,
 	# which want the Neg right before the verb, miss them.
-ADD:msyn-Sg3-ConNeg-ge (&msyn-Sg3-ConNeg) TARGET (V Cond Prs Sg3) - Err/Any OR BE + Sg3 - Err/Any IF (-1 (Pcle Foc/Neg-ge) LINK -1 Neg - <spelled>)(NEGATE 0 ConNeg - Err/Orth);
+ADD:msyn-Sg3-ConNeg-ge (&msyn-Sg3-ConNeg) TARGET (V Cond Prs Sg3) - Err/Any OR (V Cond Prs Sg3 Err/Orth) - Err/Any-but-Orth OR BE + Sg3 - Err/Any IF (-1 (Pcle Foc/Neg-ge) LINK -1 Neg - <spelled>)(NEGATE 0 ConNeg - Err/Orth);
 	## Dat ii atte vejolašvuođa joavkkuide searvat bargui, iige livččii lean dohkálaš addit cealkámuša dien vuođul.
+	## Ráva: Hukset dálá resurssaide almmá anekeahttá fierpmádaga ja eará FoU-birrasiid šattašii hui guovdilastin gelbui iige oaččošii dan searvválaš ja sámi profiilla maid sávašii.
 ADD:msyn-Sg3-ConNeg-ge (&msyn-Sg3-ConNeg) TARGET (V Neg) IF (1 (Pcle Foc/Neg-ge) LINK 1 &msyn-Sg3-ConNeg);
 ADDRELATION:msyn-Sg3-ConNeg-ge (LEFT $2) (ConNeg &msyn-Sg3-ConNeg) IF (-1 (Pcle Foc/Neg-ge)) TO (-2 (Neg &msyn-Sg3-ConNeg)) ;
 
